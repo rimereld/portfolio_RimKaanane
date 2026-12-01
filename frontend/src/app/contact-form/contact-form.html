@@ -1,0 +1,30 @@
+@if (status() === 'sent') {
+  <p class="done" role="status">Thank you — your message reached me. I'll reply by email.</p>
+  <button type="button" class="link" (click)="status.set('idle')">Send another</button>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      <span>Name</span>
+      <input formControlName="name" autocomplete="name" [attr.aria-invalid]="!!error('name')" />
+      @if (error('name'); as e) { <small>{{ e }}</small> }
+    </label>
+    <label>
+      <span>Email</span>
+      <input formControlName="email" type="email" autocomplete="email" [attr.aria-invalid]="!!error('email')" />
+      @if (error('email'); as e) { <small>{{ e }}</small> }
+    </label>
+    <label class="wide">
+      <span>Message</span>
+      <textarea formControlName="message" rows="4" [attr.aria-invalid]="!!error('message')"></textarea>
+      @if (error('message'); as e) { <small>{{ e }}</small> }
+    </label>
+    <!-- honeypot: hidden from people, bots fill it -->
+    <input class="hp" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="row wide">
+      <button type="submit" [disabled]="status() === 'sending'">{{ status() === 'sending' ? 'Sending…' : 'Send message' }}</button>
+      @if (status() === 'error') {
+        <p class="fail" role="alert">The message could not be sent. Email me directly at <a [href]="'mailto:' + email()">{{ email() }}</a>.</p>
+      }
+    </div>
+  </form>
+}

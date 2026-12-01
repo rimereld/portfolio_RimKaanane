@@ -1,0 +1,426 @@
+{
+  "profile": {
+    "name": "Rim Kaanane",
+    "headline": "Computer Engineering Student, EMI",
+    "location": "Rabat, Morocco",
+    "heroLead": "I build machine-learning models on brain signals and molecules — from EEG to drug design. Every project begins with a question.",
+    "mindLead": "Click on any brain region to discover the projects and research behind it.",
+    "email": "rimkaanane5@gmail.com",
+    "linkedin": "https://linkedin.com/in/kaananerim",
+    "github": "https://github.com/rimereld",
+    "researchgate": "https://www.researchgate.net/profile/Rim-Kaanane",
+    "portrait": "models/portrait.jpg",
+    "cvUrl": null
+  },
+  "regions": [
+    {
+      "key": "frontal",
+      "name": "Frontal Lobe",
+      "color": "#4f8cff",
+      "chapter": "Knowing when to doubt",
+      "role": "Planning and judgement — including knowing when you are unsure.",
+      "title": "Uncertainty-Aware AI",
+      "subtitle": "A classifier that knows when not to answer.",
+      "tag": "Next step · my Summer@EPFL 2027 proposal",
+      "summary": "My Alzheimer's classifier is too confident: it misses patients without any warning. This project teaches it to refer unsure cases to a doctor instead of guessing.",
+      "problem": "How can a model know when it doesn't know — and hand the case to a doctor?",
+      "approach": [
+        "Add the 23 frontotemporal dementia subjects of OpenNeuro ds004504 — the hard case for doctors.",
+        "Make confidence honest with temperature scaling, then use conformal prediction to decide when to abstain.",
+        "Test robustness on the same subjects recorded with eyes open (ds006036)."
+      ],
+      "technologies": [
+        "Python",
+        "Temperature scaling",
+        "Conformal prediction",
+        "OpenNeuro EEG"
+      ],
+      "stats": [
+        {
+          "value": "≥ 90%",
+          "label": "target: patients found among answered cases"
+        },
+        {
+          "value": "80%",
+          "label": "target: subjects answered"
+        }
+      ],
+      "note": null,
+      "image": null,
+      "links": []
+    },
+    {
+      "key": "parietal",
+      "name": "Motor & Parietal Cortex",
+      "color": "#f59a3c",
+      "chapter": "Where it started",
+      "role": "Turns intention into movement.",
+      "title": "Brain–Computer Interface",
+      "subtitle": "EEG that moves a robotic arm.",
+      "tag": "CPGE · 2023",
+      "summary": "My first project with brain signals: a system that reads EEG and moves a robotic arm.",
+      "problem": "Can brain rhythms alone drive a machine in real time?",
+      "approach": [
+        "Real-time classification of EEG frequency bands.",
+        "Each detected state is turned into a command for the arm."
+      ],
+      "technologies": [
+        "Python",
+        "scikit-learn",
+        "EEG"
+      ],
+      "stats": [],
+      "note": "This is where my interest in EEG started.",
+      "image": null,
+      "links": []
+    },
+    {
+      "key": "temporal",
+      "name": "Temporal Lobe",
+      "color": "#2fbf78",
+      "chapter": "A question about memory",
+      "role": "Memory. The hippocampus, deep in this lobe, is among the first areas Alzheimer’s damages.",
+      "title": "Alzheimer’s Detection",
+      "subtitle": "Detecting Alzheimer’s disease from resting-state EEG.",
+      "tag": "EMI · 2025–2026 · supervised by Dr Omar Dasser (IBM Morocco)",
+      "summary": "An EEG-based machine-learning pipeline that tells Alzheimer's patients apart from healthy controls.",
+      "problem": "Can a short resting-state EEG help flag Alzheimer’s disease early?",
+      "approach": [
+        "Frequency-domain features (alpha and beta bands).",
+        "Clinical variables explored alongside EEG (age, MMSE).",
+        "Strict subject-wise split: no person in both training and test."
+      ],
+      "technologies": [
+        "Python",
+        "scikit-learn",
+        "Random Forest",
+        "EEG"
+      ],
+      "stats": [
+        {
+          "value": "88.2%",
+          "label": "accuracy, 17 held-out subjects"
+        },
+        {
+          "value": "1.00",
+          "label": "precision"
+        },
+        {
+          "value": "2 of 9",
+          "label": "patients missed"
+        }
+      ],
+      "note": "The missed patients, with no sign of doubt, led to my next project (frontal lobe).",
+      "image": "models/brain-scan.png",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rimereld/AI-FOR-NEURO-DRUG-DISCOVERY"
+        }
+      ]
+    },
+    {
+      "key": "brainstem",
+      "name": "Brainstem",
+      "color": "#ef5a4c",
+      "chapter": "From diagnosis to treatment",
+      "role": "Links the brain to the body. A brain drug first has to reach it.",
+      "title": "Generative Drug Design",
+      "subtitle": "Language models that write molecules able to reach the brain.",
+      "tag": "EMI · 2025–2026 · second half of my Alzheimer’s pipeline",
+      "summary": "Language models that write new molecules against acetylcholinesterase as SMILES text, filtered for drugs that can cross the blood–brain barrier.",
+      "problem": "Can a model propose new drug-like molecules that also reach the brain?",
+      "approach": [
+        "Compared an LSTM and a transformer trained on known bioactive molecules.",
+        "5,000 molecules generated; 2,355 valid and unique after RDKit checks.",
+        "Ranked with a 5-parameter CNS MPO score for blood–brain barrier suitability; top 10 kept as leads."
+      ],
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "Transformer",
+        "LSTM",
+        "RDKit"
+      ],
+      "stats": [
+        {
+          "value": "0.868 / 0.857",
+          "label": "next-token accuracy (LSTM / transformer)"
+        },
+        {
+          "value": "71% / 77%",
+          "label": "valid molecules"
+        }
+      ],
+      "note": "The better training score did not give the better molecules. Limits: no docking or lab validation yet.",
+      "image": null,
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rimereld/AI-FOR-NEURO-DRUG-DISCOVERY"
+        }
+      ]
+    },
+    {
+      "key": "cerebellum",
+      "name": "Cerebellum",
+      "color": "#d9a62a",
+      "chapter": "Beyond research: teaching",
+      "role": "Coordination — keeping many moving parts in time.",
+      "title": "IEEE Student Branch",
+      "subtitle": "Vice-President at EMI.",
+      "tag": "Leadership",
+      "summary": null,
+      "problem": null,
+      "approach": [
+        "I run workshops that teach first-year students.",
+        "I help coordinate the branch's activities and teams."
+      ],
+      "technologies": [
+        "Teaching",
+        "Coordination"
+      ],
+      "stats": [],
+      "note": null,
+      "image": null,
+      "links": []
+    },
+    {
+      "key": "occipital",
+      "name": "Occipital Lobe",
+      "color": "#9b6cf0",
+      "chapter": "Beyond research: competing",
+      "role": "Vision — seeing the whole picture.",
+      "title": "Competitions",
+      "subtitle": "Team challenges against the clock.",
+      "tag": "Hackathons & prizes",
+      "summary": null,
+      "problem": null,
+      "approach": [
+        "NASA Space Apps Challenge — built AstroHealth AI, an ECG crew-health console.",
+        "Hult Prize — participant."
+      ],
+      "technologies": [],
+      "stats": [],
+      "note": null,
+      "image": null,
+      "links": [
+        {
+          "label": "AstroHealth AI",
+          "url": "https://astrohealth-ai-ten.vercel.app"
+        }
+      ]
+    }
+  ],
+  "story": [
+    "parietal",
+    "temporal",
+    "brainstem",
+    "frontal",
+    "cerebellum",
+    "occipital"
+  ],
+  "research": [
+    {
+      "period": "2027 · proposal",
+      "title": "Uncertainty-aware Alzheimer's diagnosis from EEG",
+      "org": "Summer@EPFL application",
+      "summary": "Teaching my EEG classifier to abstain and refer unsure cases, with conformal prediction.",
+      "regions": [
+        "frontal"
+      ],
+      "url": null
+    },
+    {
+      "period": "2026",
+      "title": "Generative AI for Drug Discovery: GPT-2 and LSTM-Based Models for Designing EGFR Inhibitors",
+      "org": "Medinformatics · with Dr Omar Dasser (IBM)",
+      "summary": "Co-authored, as reviewer: generative models that design small molecules against a protein target.",
+      "regions": [],
+      "url": "https://www.researchgate.net/profile/Rim-Kaanane"
+    },
+    {
+      "period": "2025 – 2026",
+      "title": "AI framework for Alzheimer's diagnosis & drug discovery",
+      "org": "EMI · supervised by Dr Omar Dasser",
+      "summary": "An EEG classifier for early diagnosis, and a generative pipeline that proposes brain-reachable drug candidates.",
+      "regions": [
+        "temporal",
+        "brainstem"
+      ],
+      "url": "https://github.com/rimereld/AI-FOR-NEURO-DRUG-DISCOVERY"
+    },
+    {
+      "period": "2023",
+      "title": "EEG-controlled robotic arm",
+      "org": "CPGE project",
+      "summary": "Real-time classification of EEG frequency bands turned into arm commands.",
+      "regions": [
+        "parietal"
+      ],
+      "url": null
+    }
+  ],
+  "education": [
+    {
+      "school": "École Mohammadia d'Ingénieurs (EMI), Rabat",
+      "program": "Computer Engineering (Génie Informatique)",
+      "period": "2025 – present",
+      "detail": "First year: 14.64/20, ranked 12th of 56."
+    },
+    {
+      "school": "CPGE, PSI track",
+      "program": "Groupe Scolaire La Résidence, Casablanca",
+      "period": "2023 – 2025",
+      "detail": "Ranked 2nd of 19 in class. Admitted to EMI through the national CNC exam (49th of about 1,200)."
+    }
+  ],
+  "projects": [
+    {
+      "name": "AstroHealth AI",
+      "period": "NASA Space Apps Challenge · 2026",
+      "stack": "Python",
+      "summary": "A Python service that cleans ECG signals, detects heartbeats and computes heart rate, HRV and beat class, behind a crew-health console set in a Mars surface simulation. It reports “inconclusive” on poor signals instead of guessing.",
+      "url": "https://astrohealth-ai-ten.vercel.app",
+      "linkLabel": "Open the console"
+    },
+    {
+      "name": "Dawi — multilingual health assistant",
+      "period": "2026",
+      "stack": "Flutter · FastAPI · Gemini · OCR",
+      "summary": "A mobile assistant that reads prescriptions with OCR, explains medical content in Darija and Tamazight, tracks medication, and answers questions through a Gemini-based agent.",
+      "url": "https://github.com/rimereld/Dawi-application",
+      "linkLabel": "View on GitHub"
+    },
+    {
+      "name": "Molecule explorer",
+      "period": "2025 – 2026",
+      "stack": "Web · RDKit",
+      "summary": "An interactive web platform to explore the generated molecules in 2D, 3D and SMILES.",
+      "url": "https://github.com/rimereld/AI-FOR-NEURO-DRUG-DISCOVERY",
+      "linkLabel": "View on GitHub"
+    }
+  ],
+  "memories": [
+    {
+      "name": "NASA Space Apps Challenge",
+      "place": "1337 · UM6P, Ben Guerir",
+      "year": "2026",
+      "region": "occipital",
+      "photos": [
+        {
+          "src": "memories/space-apps-team.jpg",
+          "thumb": "memories/space-apps-team-sm.jpg",
+          "caption": "Our team at the 1337 Quantum Gate",
+          "alt": "Five team members in blue NASA Space Apps Ben Guerir t-shirts in front of the 1337 Quantum Gate screen",
+          "size": "wide"
+        },
+        {
+          "src": "memories/space-apps-on-stage.jpg",
+          "thumb": "memories/space-apps-on-stage-sm.jpg",
+          "caption": "On stage at UM6P",
+          "alt": "Rim holding a microphone on stage in front of the UM6P “Empowering Minds” wall",
+          "size": "tall"
+        },
+        {
+          "src": "memories/space-apps-qa.jpg",
+          "thumb": "memories/space-apps-qa-sm.jpg",
+          "caption": "Questions from the floor",
+          "alt": "An auditorium of participants in Space Apps t-shirts during a Q&A",
+          "size": "tall"
+        },
+        {
+          "src": "memories/space-apps-coding-together.jpg",
+          "thumb": "memories/space-apps-coding-together-sm.jpg",
+          "caption": "Debugging side by side",
+          "alt": "Two participants working together on a laptop at the hackathon",
+          "size": null
+        },
+        {
+          "src": "memories/space-apps-pitch.jpg",
+          "thumb": "memories/space-apps-pitch-sm.jpg",
+          "caption": "Pitching AstroHealth AI",
+          "alt": "Two presenters on stage at UM6P in front of slides about crew health risks",
+          "size": "long"
+        },
+        {
+          "src": "memories/space-apps-coding.jpg",
+          "thumb": "memories/space-apps-coding-sm.jpg",
+          "caption": "Heads-down at 1337",
+          "alt": "A participant coding at an iMac under a “Do, or do not” wall quote",
+          "size": null
+        }
+      ]
+    },
+    {
+      "name": "Build in a Box",
+      "place": "African Leadership Academy · Morocco",
+      "year": null,
+      "region": null,
+      "photos": [
+        {
+          "src": "memories/build-in-a-box-group.jpg",
+          "thumb": "memories/build-in-a-box-group-sm.jpg",
+          "caption": "“Do hard things” — the whole cohort",
+          "alt": "A large, cheerful group photo under a “Do hard things” sign",
+          "size": "wide"
+        },
+        {
+          "src": "memories/build-in-a-box-closing.jpg",
+          "thumb": "memories/build-in-a-box-closing-sm.jpg",
+          "caption": "Closing ceremony",
+          "alt": "Participants holding certificates at the Build in a Box closing ceremony",
+          "size": null
+        },
+        {
+          "src": "memories/build-in-a-box-workshop.jpg",
+          "thumb": "memories/build-in-a-box-workshop-sm.jpg",
+          "caption": "Workshop session",
+          "alt": "Mentors and participants around a long table during a workshop",
+          "size": null
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Machine learning & comp. biology",
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "Transformers",
+        "LSTMs",
+        "Generative models",
+        "RDKit",
+        "SMILES",
+        "EEG / ECG signal processing"
+      ]
+    },
+    {
+      "name": "Software",
+      "items": [
+        "Python",
+        "Java",
+        "C",
+        "R",
+        "SQL",
+        "FastAPI",
+        "Spring Boot",
+        "Angular",
+        "Flutter",
+        "Git",
+        "Vercel"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "label": "BIO465.1x Neuronal Dynamics · edX",
+      "url": "https://courses.edx.org/certificates/b289d37268bd41748d6b45eaaaf8ec80"
+    }
+  ],
+  "beyondResearch": [
+    "Vice-President of the IEEE Student Branch at EMI. I run workshops for first-year students and take part in competitions, including the NASA Space Apps Challenge and the Hult Prize.",
+    "Languages: Arabic (native), French (fluent), English (fluent)."
+  ]
+}

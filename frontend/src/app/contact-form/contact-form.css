@@ -1,0 +1,21 @@
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+label span { color: var(--soft); }
+.wide { grid-column: 1 / -1; }
+input, textarea {
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px; min-height: 48px; resize: vertical;
+}
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+[aria-invalid='true'] { border-color: var(--accent); }
+small { color: var(--accent-ink); font-size: 13px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+button[type='submit'] {
+  min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg);
+  font: 600 15px var(--font-head); cursor: pointer;
+}
+button[disabled] { opacity: .6; cursor: progress; }
+.fail { margin: 0; color: var(--soft); font-size: 14px; }
+.done { margin: 0 0 8px; }
+.link { all: unset; color: var(--accent); cursor: pointer; text-decoration: underline; min-height: 44px; }

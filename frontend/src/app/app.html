@@ -1,0 +1,162 @@
+@if (data(); as p) {
+  <div class="readbar" #progress aria-hidden="true"></div>
+
+  <header class="top" [class.scrolled]="scrolled()">
+    <a class="me" href="#home" (click)="go('home', $event)">
+      <img [src]="p.profile.portrait" alt="" width="44" height="44" />
+      <span><b>{{ p.profile.name }}</b><small>{{ p.profile.headline }}</small><small class="loc">{{ p.profile.location }}</small></span>
+    </a>
+
+    <nav class="nav" [class.open]="menuOpen()" aria-label="Sections">
+      @for (s of sections; track s.id) {
+        <a [href]="'#' + s.id" [class.on]="active() === s.id" [attr.aria-current]="active() === s.id ? 'true' : null" (click)="go(s.id, $event)">
+          <app-icon [name]="s.icon" [size]="17" /><span>{{ s.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="tools">
+      <button type="button" class="round" (click)="toggleTheme()" [attr.aria-label]="theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'">
+        <app-icon [name]="theme() === 'light' ? 'sun' : 'moon'" [size]="20" />
+      </button>
+      <button type="button" class="round burger" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Menu">
+        <app-icon [name]="menuOpen() ? 'x' : 'menu'" [size]="20" />
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <app-hero id="home" [profile]="p.profile" (explore)="go('mind')" />
+
+    <app-mind-section id="mind" #mind [regions]="p.regions" [story]="p.story" [lead]="p.profile.mindLead" [(selected)]="selected" (contact)="go('contact')" />
+
+    <section id="research" class="band">
+      <header class="head" appReveal>
+        <p class="eyebrow">Chapter {{ (p.story.length + 1).toString().padStart(2, '0') }} · The research</p>
+        <h2>Every project begins<br />with a <em>question</em><span class="dot">.</span></h2>
+      </header>
+      <ol class="timeline">
+        @for (r of p.research; track r.title; let i = $index) {
+          <li [appReveal]="i * 90">
+            <span class="when">{{ r.period }}</span>
+            <div class="item">
+              <h3>{{ r.title }}</h3>
+              <p class="org">{{ r.org }}</p>
+              <p>{{ r.summary }}</p>
+              @if (r.regions.length) {
+                <div class="seein">
+                  @for (k of r.regions; track k) {
+                    @if (regionOf(p, k); as g) {
+                      <button type="button" (click)="openRegion(k, mind)" [style.--c]="g.color"><i></i>See it in my {{ g.name.toLowerCase() }} <app-icon name="arrow-up-right" [size]="14" /></button>
+                    }
+                  }
+                </div>
+              }
+              @if (r.url) {
+                <a class="btn ghost small" [href]="r.url" target="_blank" rel="noopener">
+                  {{ r.url.includes('github.com') ? 'View the code on GitHub' : r.url.includes('researchgate') ? 'View on ResearchGate' : 'Read more' }}
+                  <app-icon name="arrow-up-right" [size]="14" />
+                </a>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="projects" class="band">
+      <header class="head" appReveal>
+        <p class="eyebrow">Chapter {{ (p.story.length + 2).toString().padStart(2, '0') }} · Things I built</p>
+        <h2>Projects<span class="dot">.</span></h2>
+      </header>
+      <div class="cards">
+        @for (pr of p.projects; track pr.name; let i = $index) {
+          <article class="pcard" [appReveal]="i * 110">
+            <p class="meta">{{ pr.period }}</p>
+            <h3>{{ pr.name }}</h3>
+            <p>{{ pr.summary }}</p>
+            <div class="chips">@for (t of pr.stack.split(' · '); track t) { <span>{{ t }}</span> }</div>
+            @if (pr.url) {
+              <a class="btn ghost" [href]="pr.url" target="_blank" rel="noopener">
+                @if (pr.url.includes('github.com')) { <img src="icons/github.png" alt="" class="gh logo" /> }
+                {{ pr.linkLabel || 'View project' }} <app-icon name="arrow-up-right" [size]="15" /></a>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    @if (p.memories.length) {
+      <app-memories id="memories" [events]="p.memories" [regions]="p.regions" [chapter]="(p.story.length + 3).toString().padStart(2, '0')" (openRegion)="openRegion($event, mind)" />
+    }
+
+    <section id="about" class="band">
+      <header class="head" appReveal>
+        <p class="eyebrow">Chapter {{ (p.story.length + 4).toString().padStart(2, '0') }} · About me</p>
+        <h2>The person<br />behind the <em>models</em><span class="dot">.</span></h2>
+      </header>
+      <div class="about">
+        <div class="glass" appReveal>
+          <h3><app-icon name="cap" [size]="18" /> Education</h3>
+          @for (e of p.education; track e.school) {
+            <div class="edu">
+              <p class="meta">{{ e.period }}</p>
+              <b>{{ e.school }}</b>
+              <p>{{ e.program }}. {{ e.detail }}</p>
+            </div>
+          }
+        </div>
+        <div class="glass" appReveal="120">
+          <h3><app-icon name="cube" [size]="18" /> Skills</h3>
+          @for (g of p.skills; track g.name) {
+            <p class="meta">{{ g.name }}</p>
+            <div class="chips">@for (s of g.items; track s) { <span>{{ s }}</span> }</div>
+          }
+        </div>
+        <div class="glass" appReveal="240">
+          <h3><app-icon name="spark" [size]="18" /> Beyond research</h3>
+          @for (line of p.beyondResearch; track line) { <p>{{ line }}</p> }
+          @for (c of p.certifications; track c.url) {
+            <a class="cert" [href]="c.url" target="_blank" rel="noopener">
+              <span class="seal"><app-icon name="cap" [size]="16" /></span>
+              <span><small>Certificate</small><b>{{ c.label }}</b></span>
+              <app-icon name="arrow-up-right" [size]="15" />
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band contact">
+      <div appReveal>
+        <p class="eyebrow">Epilogue · Let's talk</p>
+        <h2>Got a question<br />worth <em>exploring</em><span class="dot">?</span></h2>
+        <p class="lead">Research internships, collaborations, or a question about one of my projects — I'd love to hear it.</p>
+        <div class="reach">
+          <a [href]="'mailto:' + p.profile.email"><img src="icons/gmail.png" alt="" /> {{ p.profile.email }}</a>
+          <a [href]="p.profile.linkedin" target="_blank" rel="noopener"><img src="icons/linkedin.png" alt="" /> LinkedIn</a>
+          <a [href]="p.profile.github" target="_blank" rel="noopener"><img src="icons/github.png" alt="" class="gh" /> GitHub</a>
+          @if (p.profile.researchgate) { <a [href]="p.profile.researchgate" target="_blank" rel="noopener"><span class="rg">R<sup>G</sup></span> ResearchGate</a> }
+          @if (p.profile.cvUrl) { <a [href]="p.profile.cvUrl" target="_blank" rel="noopener"><app-icon name="external" /> CV (PDF)</a> }
+        </div>
+      </div>
+      <div class="glass formcard" appReveal="150">
+        <app-contact-form [email]="p.profile.email" />
+      </div>
+    </section>
+  </main>
+
+  <app-toasts />
+
+  <footer>
+    <span>© {{ year }} {{ p.profile.name }} · {{ p.profile.location }}</span>
+    <a href="#home" (click)="go('home', $event)">Back to the beginning ↑</a>
+  </footer>
+} @else if (data() === null) {
+  <main class="state">
+    <h1>The portfolio could not load</h1>
+    <p>The API did not answer. If you are running this locally, start the Spring Boot back end on port 8080.</p>
+  </main>
+} @else {
+  <main class="state" aria-busy="true"><p>Loading…</p></main>
+}

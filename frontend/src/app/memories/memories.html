@@ -1,0 +1,44 @@
+<header class="head" appReveal>
+  <p class="eyebrow">Chapter {{ chapter() }} · Memories</p>
+  <h2>Hackathon<br /><em>memories</em><span class="dot">.</span></h2>
+  <p class="lead">The best ideas came from late nights, whiteboards and people I met along the way.</p>
+</header>
+
+@for (e of events(); track e.name; let ei = $index) {
+  <section class="event">
+    <div class="meta" appReveal>
+      <span class="when">{{ e.year || '' }}</span>
+      <div>
+        <h3>{{ e.name }}</h3>
+        <p>{{ e.place }} · {{ e.photos.length }} photos</p>
+        @if (regionOf(e.region); as r) {
+          <button type="button" class="see" [style.--c]="r.color" (click)="openRegion.emit(r.key)">
+            <i></i>See it in my {{ r.name.toLowerCase() }} <app-icon name="arrow-up-right" [size]="14" />
+          </button>
+        }
+      </div>
+    </div>
+    <div class="collage" [class.three]="e.photos.length === 3">
+      @for (p of e.photos; track p.src; let i = $index) {
+        <figure class="polaroid" [class.wide]="p.size === 'wide'" [class.tall]="p.size === 'tall'" [class.long]="p.size === 'long'" [style.--tilt.deg]="tilt(i + ei)" [appReveal]="i * 110">
+          <button type="button" (click)="show(indexOf(p))" [attr.aria-label]="'Open photo: ' + p.caption">
+            <img [src]="p.thumb" [alt]="p.alt" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>{{ p.caption }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+}
+
+@if (current(); as c) {
+  <div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="c.caption" (click)="close()">
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="c.src" [alt]="c.alt" />
+      <figcaption><b>{{ c.caption }}</b><span>{{ c.event.name }} · {{ c.event.place }}</span><small>{{ open()! + 1 }} / {{ all().length }}</small></figcaption>
+    </figure>
+    <button type="button" class="nav prev" (click)="$event.stopPropagation(); step(-1)" aria-label="Previous photo"><app-icon name="chevron-left" [size]="22" /></button>
+    <button type="button" class="nav next" (click)="$event.stopPropagation(); step(1)" aria-label="Next photo"><app-icon name="chevron-right" [size]="22" /></button>
+    <button type="button" class="nav x" (click)="close()" aria-label="Close"><app-icon name="x" [size]="20" /></button>
+  </div>
+}

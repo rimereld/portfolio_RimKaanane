@@ -1,0 +1,232 @@
+<div class="pin">
+  <div class="stage" #stage>
+    @switch (loaded()) {
+      @case ('loading') { <div class="load">Loading the brain…</div> }
+      @case ('failed') { <div class="load">The 3D model could not load — the chapters below still work.</div> }
+    }
+
+    <!-- floating region labels (overview only) -->
+    <div class="labels" #labels [class.off]="!!region() || !!quiz() || loaded() !== 'ok'" aria-hidden="true">
+      <svg class="lines">
+        @for (r of chapters(); track r.key) {
+          <line [attr.data-k]="r.key" [attr.stroke]="r.color" />
+          <circle [attr.data-k]="r.key" r="4" [attr.fill]="r.color" />
+        }
+      </svg>
+      @for (r of chapters(); track r.key) {
+        <button type="button" class="pill" [attr.data-k]="r.key" tabindex="-1"
+                [class.hot]="hovered() === r.key"
+                (click)="open(r.key)" (mouseenter)="hovered.set(r.key)" (mouseleave)="hovered.set(null)">
+          <i [style.background]="r.color"></i>{{ r.name }}
+          @if (found(r.key)) { <span class="tick">✓</span> } @else { <span class="xp">+50</span> }
+        </button>
+      }
+    </div>
+
+    @if (tip(); as t) {
+      <div class="tip" [style.left.px]="t.x" [style.top.px]="t.y"><b>{{ t.text }}</b><small>{{ t.sub }}</small></div>
+    }
+    @if (game.celebrate()) {
+      <div class="celebrate" role="dialog" aria-label="All regions explored">
+        <div class="confetti" aria-hidden="true">@for (c of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]; track c) { <i [style.--i]="c"></i> }</div>
+        <div class="ccard">
+          <app-medal kind="gold" [size]="64" />
+          <h3>You've explored my whole mind!</h3>
+          <p>All {{ chapters().length }} regions unlocked · {{ game.xp() }} XP · {{ game.level().name }}</p>
+          <div class="row">
+            <button type="button" class="btn dark" (click)="startQuiz()"><app-icon name="question" [size]="16" /> Take the brain quiz</button>
+            <button type="button" class="btn ghost" (click)="game.celebrate.set(false); contact.emit()">Let's talk <app-icon name="arrow-right" [size]="15" /></button>
+          </div>
+          <button type="button" class="later" (click)="game.celebrate.set(false)">Keep exploring</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- game HUD -->
+  <div class="hud">
+    <span class="dots" [attr.aria-label]="foundCount() + ' of ' + chapters().length + ' regions explored'">
+      @for (r of chapters(); track r.key) {
+        <i [style.--c]="r.color" [class.on]="found(r.key)" [title]="found(r.key) ? r.name : '???'"></i>
+      }
+    </span>
+    <span class="count"><b>{{ foundCount() }}</b>/{{ chapters().length }}</span>
+    <span class="sep"></span>
+    <span class="lvl">
+      <small>{{ game.level().name }} · {{ game.xp() }} XP</small>
+      <span class="bar"><span [style.width.%]="game.level().progress * 100"></span></span>
+    </span>
+    <button type="button" class="hbtn" (click)="showBadges.set(!showBadges())" [attr.aria-expanded]="showBadges()" aria-label="Badges">
+      <app-medal kind="gold" [size]="22" [locked]="game.badges().size === 0" /><span>{{ game.badges().size }}</span>
+    </button>
+  </div>
+
+  @if (showBadges()) {
+    <div class="badges" role="dialog" aria-label="Badges">
+      <header><b>Badges</b><button type="button" class="x" (click)="showBadges.set(false)" aria-label="Close"><app-icon name="x" [size]="16" /></button></header>
+      <ul>
+        @for (a of game.achievements(); track a.id) {
+          <li [class.earned]="a.earned">
+            <app-medal [kind]="a.medal" [size]="34" [locked]="!a.earned" />
+            <span><b>{{ a.earned || !a.secret ? a.name : 'Secret badge' }}</b><small>{{ a.earned || !a.secret ? a.hint : 'Keep playing with the brain…' }}</small></span>
+          </li>
+        }
+      </ul>
+      <footer>
+        @if (game.level().next) { <small>{{ game.level().toNext }} XP to {{ game.level().next }}</small> } @else { <small>Max level reached</small> }
+        <button type="button" class="link" (click)="game.reset()">Reset progress</button>
+      </footer>
+    </div>
+  }
+
+  <!-- quiz -->
+  <div class="col left quizcol" [class.on]="!!quiz()">
+    @if (quiz(); as q) {
+      <p class="eyebrow">Brain quiz · {{ q.done ? 'Results' : 'Question ' + (q.i + 1) + ' of ' + q.order.length }}</p>
+      @if (question(); as r) {
+        <h2 class="qh">Which region handles this?</h2>
+        <p class="clue">“{{ r.role }}”</p>
+        <p class="how"><app-icon name="target" [size]="15" /> Click it on the brain. Hovering lifts a lobe.</p>
+        @if (q.feedback; as f) {
+          <p class="fb" [class.ok]="f.ok" role="status">{{ f.text }}</p>
+        }
+        <div class="qprog">@for (x of q.order; track x.key; let i = $index) { <i [class.done]="i < q.i" [class.now]="i === q.i"></i> }</div>
+      } @else {
+        <app-medal [kind]="q.score >= q.order.length ? 'gold' : q.score >= q.order.length / 2 ? 'silver' : 'bronze'" [size]="56" />
+        <h2 class="qh">{{ q.score }}/{{ q.order.length }} first try</h2>
+        <p class="clue">{{ q.score >= q.order.length ? 'Perfect — you know my brain better than I do.' : 'Nice! Each region you missed has a chapter waiting below.' }}</p>
+      }
+      <div class="actions">
+        @if (q.done) { <button type="button" class="btn dark" (click)="startQuiz()">Play again</button> }
+        <button type="button" class="btn ghost" (click)="endQuiz()">{{ q.done ? 'Back to the map' : 'Quit quiz' }}</button>
+      </div>
+    }
+  </div>
+
+  <!-- chapter 0: overview -->
+  <div class="col left overview" [class.on]="!region() && !quiz()">
+    <p class="eyebrow">Chapter 00 · The map</p>
+    <h2>Explore<br />my mind<span class="dot">.</span></h2>
+    <p class="lead">{{ lead() }} Or just keep scrolling — each region is a chapter of my story.</p>
+    <div class="play">
+      <button type="button" class="btn dark" (click)="startQuiz()"><app-icon name="question" [size]="16" /> Play the brain quiz</button>
+      <button type="button" class="btn ghost" (click)="toggleExplode()"><app-icon name="layers" [size]="16" /> {{ exploded() ? 'Put it back' : 'Take it apart' }}</button>
+    </div>
+    <ul class="list" (mouseleave)="hovered.set(null)">
+      @for (r of chapters(); track r.key; let i = $index) {
+        <li>
+          <button type="button" (click)="open(r.key)" (mouseenter)="hovered.set(r.key)" (focus)="hovered.set(r.key)" (blur)="hovered.set(null)">
+            <i [style.background]="r.color"></i>
+            <span>{{ r.name }}</span>
+            <small>@if (found(r.key)) { <em class="tick">✓</em> } {{ pad(i + 1) }}</small>
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- chapters 1..n: one per region; only the active one is shown -->
+  @for (r of chapters(); track r.key; let i = $index) {
+    <article class="col left chapter" [class.on]="region()?.key === r.key" [attr.aria-hidden]="region()?.key !== r.key"
+             [style.--c]="r.color">
+      <button type="button" class="back" (click)="close()" [tabindex]="region()?.key === r.key ? 0 : -1">
+        <app-icon name="arrow-left" [size]="15" /> Back to brain
+      </button>
+      <p class="eyebrow">Chapter {{ pad(i + 1) }} · {{ r.chapter }}</p>
+      <p class="region"><i></i>{{ r.name }}</p>
+      <h2>{{ r.title }}</h2>
+      <p class="subtitle">{{ r.subtitle }}</p>
+      @if (r.summary) { <p class="summary">{{ r.summary }}</p> }
+      <p class="tag">{{ r.tag }}</p>
+      @if (r.stats.length) {
+        <div class="tiles m-only">@for (s of r.stats; track s.label) { <div><b>{{ s.value }}</b><span>{{ s.label }}</span></div> }</div>
+      }
+      @if (r.technologies.length) {
+        <div class="chips m-only">@for (t of r.technologies; track t) { <span>{{ t }}</span> }</div>
+      }
+      <div class="actions">
+        @for (l of r.links; track l.url; let first = $first) {
+          <a [class]="first ? 'btn dark' : 'btn ghost'" [href]="l.url" target="_blank" rel="noopener"
+             [tabindex]="region()?.key === r.key ? 0 : -1">
+            @if (isGithub(l.url)) { <img src="icons/github.png" alt="" class="logo" /> }
+            {{ isGithub(l.url) ? 'GitHub' : 'View ' + l.label }}
+            <app-icon name="arrow-up-right" [size]="15" />
+          </a>
+        }
+        <button type="button" class="btn ghost" (click)="next(1)" [tabindex]="region()?.key === r.key ? 0 : -1">
+          {{ i + 1 < chapters().length ? 'Next chapter' : 'Continue' }} <app-icon name="arrow-right" [size]="15" />
+        </button>
+      </div>
+    </article>
+
+    <aside class="col right" [class.on]="region()?.key === r.key" [attr.aria-hidden]="region()?.key !== r.key"
+           [style.--c]="r.color">
+      <p class="role" [style.border-color]="r.color">{{ r.role }}</p>
+      @if (r.problem) {
+        <section class="card">
+          <h3><span class="ic" [style.color]="r.color"><app-icon name="question" [size]="16" /></span>The problem</h3>
+          <p>{{ r.problem }}</p>
+        </section>
+      }
+      @if (r.approach.length) {
+        <section class="card">
+          <h3><span class="ic" [style.color]="r.color"><app-icon name="layers" [size]="16" /></span>{{ r.problem ? 'My approach' : 'What I do' }}</h3>
+          <ul>@for (a of r.approach; track a) { <li>{{ a }}</li> }</ul>
+        </section>
+      }
+      @if (r.stats.length) {
+        <section class="card">
+          <h3><span class="ic" [style.color]="r.color"><app-icon name="chart" [size]="16" /></span>Results</h3>
+          <div class="tiles">
+            @for (s of r.stats; track s.label) {
+              <div><b>{{ s.value }}</b><span>{{ s.label }}</span></div>
+            }
+          </div>
+        </section>
+      }
+      @if (r.image) {
+        <figure class="card scan">
+          <img [src]="r.image" alt="Axial MRI slice of a human brain" loading="lazy" />
+          <figcaption>Axial MRI · illustration</figcaption>
+        </figure>
+      }
+      @if (r.technologies.length) {
+        <section class="card">
+          <h3><span class="ic" [style.color]="r.color"><app-icon name="cube" [size]="16" /></span>Technologies</h3>
+          <div class="chips">@for (t of r.technologies; track t) { <span>{{ t }}</span> }</div>
+        </section>
+      }
+      @if (r.note) { <p class="note">{{ r.note }}</p> }
+    </aside>
+  }
+
+  <!-- chapter rail -->
+  <nav class="rail" aria-label="Chapters">
+    <span class="track"><span class="fill"></span></span>
+    <button type="button" [class.on]="step() === 0" (click)="goTo(0)" aria-label="Whole brain"><i></i><em>The map</em></button>
+    @for (r of chapters(); track r.key; let i = $index) {
+      <button type="button" [class.on]="step() === i + 1" (click)="goTo(i + 1)" [attr.aria-label]="r.name" [style.--c]="r.color">
+        <i></i><em>{{ r.name }}</em>
+      </button>
+    }
+  </nav>
+
+  <!-- controls -->
+  <div class="controls">
+    <span class="hint"><app-icon name="cube" [size]="15" /> Drag to rotate · click, then scroll to zoom</span>
+    <span class="group">
+      <button type="button" (click)="zoom(0.8)" aria-label="Zoom in"><app-icon name="plus" [size]="16" /></button>
+      <button type="button" (click)="zoom(1.25)" aria-label="Zoom out"><app-icon name="minus" [size]="16" /></button>
+      <button type="button" (click)="recenter()" aria-label="Recenter"><app-icon name="target" [size]="16" /></button>
+      <button type="button" (click)="toggleExplode()" [class.active]="exploded()" [attr.aria-label]="exploded() ? 'Put the brain back together' : 'Take the brain apart'" title="Exploded view"><app-icon name="layers" [size]="16" /></button>
+      <button type="button" (click)="quiz() ? endQuiz() : startQuiz()" [class.active]="!!quiz()" aria-label="Brain quiz" title="Brain quiz"><app-icon name="question" [size]="16" /></button>
+      <button type="button" (click)="toggleSpin()" [attr.aria-label]="spinning() ? 'Stop rotating' : 'Rotate'">
+        <app-icon [name]="spinning() ? 'pause' : 'play'" [size]="16" />
+      </button>
+      @if (region()) {
+        <button type="button" (click)="next(-1)" aria-label="Previous chapter"><app-icon name="chevron-left" [size]="16" /></button>
+        <button type="button" (click)="next(1)" aria-label="Next chapter"><app-icon name="chevron-right" [size]="16" /></button>
+      }
+    </span>
+  </div>
+</div>

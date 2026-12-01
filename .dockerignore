@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.angular
+backend/target
+backend/data
+
+data
+target
+_to_delete
+.idea

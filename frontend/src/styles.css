@@ -1,0 +1,93 @@
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/600-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+
+/* Peach clinic-light: warm cream ground, frosted glass panels, near-black ink, one orange accent.
+   Dark mode: the same story under an MRI lightbox. */
+:root {
+  --font-head: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f8eee9;
+  --bg-2: #f2e3dc;
+  --panel: #fffaf8;
+  --ink: #1e1719;
+  --ink-2: #4a3d40;
+  --soft: #8a7679;
+  --line: #ead8d1;
+  --glass: rgb(255 250 248 / .62);
+  --glass-line: rgb(255 255 255 / .75);
+  --accent: #f0803c;
+  --accent-ink: #c9601f;
+  --orbit: rgb(150 110 110 / .22);
+  --shadow-sm: 0 6px 20px -8px rgb(110 60 50 / .18);
+  --shadow: 0 24px 50px -18px rgb(110 60 50 / .32);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #121012;
+  --bg-2: #1c181b;
+  --panel: #1e1a1d;
+  --ink: #f4ece9;
+  --ink-2: #cfc2c0;
+  --soft: #978a8c;
+  --line: #2f282c;
+  --glass: rgb(34 29 32 / .62);
+  --glass-line: rgb(255 255 255 / .08);
+  --accent: #ff8a47;
+  --accent-ink: #ffa06b;
+  --orbit: rgb(220 190 190 / .14);
+  --shadow-sm: 0 6px 20px -8px rgb(0 0 0 / .5);
+  --shadow: 0 24px 50px -18px rgb(0 0 0 / .7);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.6 var(--font-body); overflow-x: clip;
+  background:
+    radial-gradient(1200px 700px at 72% 12%, color-mix(in srgb, #ffffff 55%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 8% 60%, color-mix(in srgb, #f6d3c6 50%, transparent), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  transition: background-color .4s, color .4s;
+}
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(1000px 700px at 70% 10%, rgb(255 140 100 / .07), transparent 70%),
+    radial-gradient(800px 600px at 10% 70%, rgb(120 160 255 / .05), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+a { color: var(--accent-ink); }
+::selection { background: var(--accent); color: #fff; }
+
+/* buttons used across components */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  font: 600 15px var(--font-head); text-decoration: none; border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn.dark { background: var(--ink); color: var(--bg); box-shadow: 0 10px 24px -10px rgb(30 20 25 / .55); }
+.btn.ghost { background: var(--glass); color: var(--ink); border-color: var(--glass-line); box-shadow: var(--shadow-sm); }
+
+.btn.small { min-height: 38px; padding: 0 16px; font-size: 13.5px; margin-top: 4px; }
+.btn .logo { width: 18px; height: 18px; }
+/* ResearchGate mark: no logo file supplied, so a lettered badge in its teal */
+.rg {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: #00ccbb; color: #fff;
+  font: 700 12px/1 var(--font-head); letter-spacing: -.02em;
+}
+.rg sup { font-size: 8px; line-height: 0; position: relative; top: -2px; }
+:root[data-theme='dark'] .gh { filter: invert(1); }
+
+/* scroll reveal (see reveal.ts) */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

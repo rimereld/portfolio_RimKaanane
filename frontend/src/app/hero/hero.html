@@ -1,0 +1,57 @@
+<div class="copy">
+  <p class="eyebrow">Hello, I'm {{ profile().name.split(' ')[0] }} —</p>
+  <h1>A mind<br />built to <em>explore</em><span class="dot">.</span></h1>
+  <p class="lead">{{ profile().heroLead }}</p>
+  <div class="cta">
+    <button type="button" class="btn dark" (click)="explore.emit()">
+      <app-icon name="arrow-right" [size]="17" /> Explore my mind
+    </button>
+    <span class="socials">
+      <a [href]="profile().github" target="_blank" rel="noopener" aria-label="GitHub"><img src="icons/github.png" alt="" class="gh" /></a>
+      <a [href]="profile().linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="icons/linkedin.png" alt="" /></a>
+      @if (profile().researchgate) {
+        <a [href]="profile().researchgate" target="_blank" rel="noopener" aria-label="ResearchGate"><span class="rg">R<sup>G</sup></span></a>
+      }
+      <a [href]="'mailto:' + profile().email" aria-label="Email"><img src="icons/gmail.png" alt="" /></a>
+    </span>
+  </div>
+  <p class="scroll"><app-icon name="mouse" [size]="20" /> Scroll to read my story</p>
+</div>
+
+<div class="visual">
+  <!-- orbits and floating science bits -->
+  <svg class="orbits" viewBox="0 0 800 800" aria-hidden="true">
+    <ellipse cx="400" cy="420" rx="360" ry="250" />
+    <ellipse cx="400" cy="420" rx="300" ry="330" transform="rotate(-28 400 420)" />
+    <circle class="o o1" cx="58" cy="470" r="7" />
+    <circle class="o o2" cx="690" cy="215" r="5" />
+    <circle class="o o3" cx="742" cy="430" r="6" />
+  </svg>
+  <span class="bead b1"></span><span class="bead b2"></span><span class="bead b3"></span>
+
+  <svg class="molecule float-a" viewBox="0 0 120 120" aria-hidden="true">
+    <g stroke="var(--mol)" stroke-width="5" stroke-linecap="round">
+      <line x1="60" y1="60" x2="22" y2="38" /><line x1="60" y1="60" x2="100" y2="34" />
+      <line x1="60" y1="60" x2="62" y2="104" /><line x1="60" y1="60" x2="28" y2="92" />
+    </g>
+    <circle cx="60" cy="60" r="15" fill="url(#mg)" /><circle cx="22" cy="38" r="10" fill="url(#mg)" />
+    <circle cx="100" cy="34" r="9" fill="url(#mg)" /><circle cx="62" cy="104" r="8" fill="url(#mg)" /><circle cx="28" cy="92" r="7" fill="url(#mg)" />
+    <defs><radialGradient id="mg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" /><stop offset=".55" stop-color="#b9a8b0" /><stop offset="1" stop-color="#7d6a73" /></radialGradient></defs>
+  </svg>
+
+  <svg class="dna float-b" viewBox="0 0 90 220" aria-hidden="true">
+    <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb4ff" /><stop offset="1" stop-color="#b48cff" /></linearGradient></defs>
+    @for (i of [0,1,2,3,4,5,6,7,8,9,10]; track i) {
+      <line [attr.x1]="45 + 30 * sin(i)" [attr.y1]="12 + i * 19.5" [attr.x2]="45 - 30 * sin(i)" [attr.y2]="12 + i * 19.5" stroke="url(#dg)" stroke-width="3" opacity=".55" />
+    }
+    <path [attr.d]="strand(1)" fill="none" stroke="url(#dg)" stroke-width="7" stroke-linecap="round" />
+    <path [attr.d]="strand(-1)" fill="none" stroke="url(#dg)" stroke-width="7" stroke-linecap="round" opacity=".75" />
+  </svg>
+
+  <img class="mini-brain float-c" src="models/brain-mini.png" alt="" aria-hidden="true" />
+
+  <div class="stage" #stage>
+    @if (loaded() === 'loading') { <span class="load">Loading…</span> }
+    @if (overHead()) { <span class="headtip">That's my brain — click to explore it</span> } @else if (loaded() === 'ok') { <span class="hint">Drag to spin me · hover my head</span> }
+  </div>
+</div>
